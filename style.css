@@ -267,6 +267,8 @@ strong { color: var(--text); font-weight: 600; }
 .edu-year { display: inline-block; font-size: .78rem; padding: .25rem .7rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-bottom: 1rem; }
 .edu-card h3 { font-size: 1.05rem; }
 .edu-card p { color: var(--muted); margin: 0; font-size: .92rem; }
+.certification-card { overflow: hidden; }
+.certification-card img { width: 100%; margin-top: 1.2rem; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
 
 /* Contact */
 .contact-box {

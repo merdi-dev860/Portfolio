@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Ajoutez ici l'URL publique du sitemap après avoir confirmé le domaine Vercel.
