@@ -50,7 +50,7 @@ p { margin: 0; }
 .btn:hover { background: #ffdea9; }
 .btn-ghost { color: var(--text); background: transparent; border-color: var(--line); }
 .btn-ghost:hover { background: var(--raised); border-color: var(--muted); }
-.btn-small, .btn-compact { font-size: .9rem; }
+.btn-compact { font-size: .9rem; }
 
 .hero { padding-block: clamp(48px, 7vw, 96px); background: radial-gradient(ellipse at 85% 20%, #182b3b, transparent 60%); }
 .hero-grid {
@@ -71,7 +71,7 @@ p { margin: 0; }
 
 .section { padding-block: clamp(48px, 7vw, 80px); }
 .section-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 28px; }
-.section-head h2, .about-grid h2, .cv-card h2, .contact-box h2 { margin-top: 8px; }
+.section-head h2, .about-grid h2, .contact-box h2 { margin-top: 8px; }
 .section-sub, .progress-label { color: var(--muted); }
 .section-sub { max-width: 40ch; }
 .progress-label { font-size: .9rem; }
@@ -128,7 +128,7 @@ p { margin: 0; }
 .church-visual code { color: var(--mint); overflow-wrap: anywhere; }
 .project-body { padding: 22px; }
 .project-body h3 { margin: 5px 0 10px; }
-.project-body p:not(.project-kicker), .about-grid p:not(.eyebrow), .cv-card p:not(.eyebrow) { color: var(--muted); }
+.project-body p:not(.project-kicker), .about-grid p:not(.eyebrow) { color: var(--muted); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .tags span { font-size: .875rem; color: var(--mint); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
 
@@ -137,10 +137,7 @@ p { margin: 0; }
 .stats { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 18px; }
 .stats span { color: var(--muted); border-left: 2px solid var(--accent); padding-left: 10px; font-size: .875rem; }
 .stats strong { display: block; color: var(--text); font-size: 1.25rem; }
-.cv-card, .contact-box { padding: clamp(18px, 4vw, 36px); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.cv-card { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
-.cv-card p:not(.eyebrow) { margin-top: 12px; overflow-wrap: anywhere; }
-.contact-section { padding-top: 0; }
+.contact-box { padding: clamp(18px, 4vw, 36px); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .contact-links a { display: grid; padding: 10px 14px; max-width: 100%; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 8px; }
 .contact-links a:hover { border-color: var(--accent); }
