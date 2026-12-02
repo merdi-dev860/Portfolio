@@ -1,30 +1,13 @@
-// Menu mobile
-const toggle = document.querySelector('.nav-toggle');
-const links = document.querySelector('.nav-links');
-toggle.addEventListener('click', () => {
-  const open = links.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', open);
-});
-links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  links.classList.remove('open');
-  toggle.setAttribute('aria-expanded', 'false');
-}));
-
-// Bordure de la barre de navigation au défilement
-const nav = document.querySelector('.nav');
-const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 10);
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-// Apparition des sections
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      observer.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-document.getElementById('year').textContent = new Date().getFullYear();
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const progress=JSON.parse(localStorage.getItem('merdi-progress')||'{}');
+const renderProgress=()=>{const n=Object.values(progress).filter(Boolean).length;$('#progress-label').textContent=`${n} mission${n===1?'':'s'} sur 3 explorée${n===1?'':'s'}`;$$('.mission').forEach(c=>c.classList.toggle('is-done',!!progress[c.dataset.mission]))};
+const finish=k=>{progress[k]=true;localStorage.setItem('merdi-progress',JSON.stringify(progress));renderProgress()};renderProgress();
+const toggle=$('.nav-toggle'),links=$('.nav-links');toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',open)});$$('.nav-links a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
+const nav=$('.nav');addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+const openPanel=id=>{$$('.challenge').forEach(p=>p.hidden=p.id!==id);$('#mission-panel').scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});setTimeout(()=>$('.challenge:not([hidden]) button,.challenge:not([hidden]) select')?.focus(),reduced?0:350)};$$('.mission-open').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.target)));$$('.close-challenge').forEach(b=>b.addEventListener('click',()=>b.closest('.challenge').hidden=true));
+const result=(panel,ok,msg,key)=>{$('.feedback',panel).textContent=msg;panel.classList.toggle('success',ok);if(ok){finish(key);$('.result-link',panel).classList.add('ready')}};
+$$('[data-choice-group="bake"] button').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.challenge');if(b.dataset.choice==='Pains livrés'){ $('#stock-count').textContent='20';result(p,true,'Exact. Dans BakeMaster, le stock sort au moment où les pains sont effectivement livrés.','bake')}else result(p,false,'Pas encore : les 10 pains sont encore sur l’étagère.','bake')}));
+$$('[data-choice-group="church"] button').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.challenge');if(b.dataset.choice==='Responsable pastoral')result(p,true,'Bonne règle : seul le rôle métier concerné reçoit l’accès nécessaire.','church');else result(p,false,'Trop large ou trop limité : cherchez l’accès strictement nécessaire.','church')}));
+const filter=()=>{const t=$('#sion-type').value,g=$('#sion-team').value;$$('.doc-list button').forEach(b=>b.hidden=(t!=='all'&&b.dataset.type!==t)||(g!=='all'&&b.dataset.team!==g))};$('#sion-type').addEventListener('change',filter);$('#sion-team').addEventListener('change',filter);$$('.doc-list button').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.challenge');result(p,b.dataset.correct==='true',b.dataset.correct==='true'?'Trouvé. SION combine classement, métadonnées et recherche contrôlée pour retrouver le bon document.':'Ce document ressemble au bon, mais l’indice demandait la version finale signée.','sion')}));
+$('#year').textContent=new Date().getFullYear();
